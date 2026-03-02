@@ -1,9 +1,13 @@
 import { NextResponse } from 'next/server';
 
 export async function GET() {
-  const BRAVE_API_KEY = 'BSApGoFOURBCZREadLNyKqDm6Qi03cH';
+  const BRAVE_API_KEY = process.env.BRAVE_SEARCH_API_KEY;
   const query = 'Middle East airspace flight status';
   
+  if (!BRAVE_API_KEY) {
+    return NextResponse.json({ error: 'BRAVE_SEARCH_API_KEY is not set' }, { status: 500 });
+  }
+
   try {
     const response = await fetch(
       `https://api.search.brave.com/res/v1/web/search?q=${encodeURIComponent(query)}&freshness=pd&count=10`,
