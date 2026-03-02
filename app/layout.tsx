@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ME Air-Path Hub",
-  description: "Real-time Middle East Airspace Hub",
+  title: "중동 항공상황 업데이트",
+  description: "실시간 중동 항공 교통 및 소식 업데이트",
 };
 
 export const viewport: Viewport = {

@@ -35,13 +35,15 @@ export default function Dashboard() {
     switch (activeTab) {
       case 'x':
         return (
-          <div className="flex-1 w-full h-[calc(100vh-120px)] bg-black">
-            <iframe
-              src="https://syndication.twitter.com/srv/timeline-profile/gerasimoptm"
-              className="w-full h-full border-none"
-              title="X Timeline"
-              loading="lazy"
-            />
+          <div className="flex-1 w-full h-[calc(100vh-120px)] bg-black overflow-y-auto">
+            <a 
+              className="twitter-timeline" 
+              data-theme="dark" 
+              href="https://twitter.com/gerasimoptm?ref_src=twsrc%5Etfw"
+            >
+              Loading X Timeline...
+            </a>
+            <script async src="https://platform.twitter.com/widgets.js" charSet="utf-8"></script>
           </div>
         );
       case 'news':
@@ -72,9 +74,9 @@ export default function Dashboard() {
         return (
           <div className="flex-1 w-full h-[calc(100vh-120px)]">
             <iframe
-              src="https://www.flightradar24.com/multivis/31.95,35.91/7"
+              src="https://www.flightradar24.com/simple_index.php?lat=31.95&lon=35.91&z=7"
               className="w-full h-full border-none bg-zinc-900"
-              title="Flight Map"
+              title="Flight24 Map"
               loading="lazy"
             />
           </div>
@@ -88,8 +90,8 @@ export default function Dashboard() {
     <main className="flex flex-col h-screen bg-black text-white overflow-hidden">
       {/* Header */}
       <header className="p-4 border-b border-zinc-800 bg-black/80 backdrop-blur-sm sticky top-0 z-10 flex items-center justify-between">
-        <h1 className="text-lg font-black tracking-tighter uppercase italic text-amber-500">
-          Middle East Air-Path Hub
+        <h1 className="text-xl font-bold tracking-tight text-amber-500">
+          중동 항공상황 업데이트
         </h1>
         <div className="w-2 h-2 rounded-full bg-red-600 animate-pulse"></div>
       </header>
@@ -124,7 +126,7 @@ export default function Dashboard() {
           }`}
         >
           <MapIcon size={20} />
-          <span className="text-[10px] font-bold uppercase tracking-widest">항공 지도</span>
+          <span className="text-[10px] font-bold uppercase tracking-widest">Flight24</span>
         </button>
       </nav>
     </main>
